@@ -2,15 +2,55 @@ let monthlyChart = null;
 let topProductsChart = null;
 let regionChart = null;
 
+const SHORT_CURRENCY = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0
+});
+
+const FULL_CURRENCY = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+const MONTH_NAMES = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+];
+
 function formatCurrencyShort(value) {
-  return "$" + Math.round(value).toLocaleString("en-US");
+  return SHORT_CURRENCY.format(Math.round(value));
 }
 
 function formatCurrencyFull(value) {
-  return "$" + Number(value).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
+  return FULL_CURRENCY.format(Number(value));
+}
+
+function formatMonthLabel(monthKey) {
+  const parts = String(monthKey).split("-");
+  const year = parts[0];
+  const monthIndex = Number(parts[1]) - 1;
+  if (monthIndex >= 0 && monthIndex < 12) {
+    return MONTH_NAMES[monthIndex] + " " + year;
+  }
+  return monthKey;
+}
+
+function destroyAllCharts() {
+  if (monthlyChart) {
+    monthlyChart.destroy();
+    monthlyChart = null;
+  }
+  if (topProductsChart) {
+    topProductsChart.destroy();
+    topProductsChart = null;
+  }
+  if (regionChart) {
+    regionChart.destroy();
+    regionChart = null;
+  }
 }
 
 function truncateLabel(text, maxLength) {
@@ -31,10 +71,12 @@ function renderMonthlyChart(monthlyData) {
     monthlyChart.destroy();
   }
 
+  const readableLabels = monthlyData.labels.map(formatMonthLabel);
+
   monthlyChart = new Chart(canvas, {
     type: "line",
     data: {
-      labels: monthlyData.labels,
+      labels: readableLabels,
       datasets: [{
         label: "Revenue",
         data: monthlyData.values,

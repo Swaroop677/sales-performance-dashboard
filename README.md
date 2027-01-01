@@ -9,9 +9,12 @@ A plain HTML, CSS, and JavaScript dashboard that reads Superstore sales data fro
 3. Make sure the CSV includes these required columns:
    - `Order Date`
    - `Region`
+   - `Category`
    - `Product Name`
    - `Sales`
    - `Profit`
+
+> **Note:** If you are using the Superstore CSV dataset, the figures shown in the dashboard are sample data for practice and demonstration.
 
 ## How to Run
 
@@ -27,10 +30,10 @@ Then open [http://localhost:8000](http://localhost:8000) in your browser.
 
 ## What Each File Does
 
-- `index.html` — Page structure, filter dropdowns, KPI cards, chart canvases, and CDN script tags (PapaParse `5.4.1` and Chart.js `4.4.7`).
-- `style.css` — Layout, responsive grid, card styling, and error/empty-state banners.
+- `index.html` — Page structure, Region/Category/Year filter dropdowns, Reset filters button, active filters summary, KPI cards, chart canvases, and CDN script tags (PapaParse `5.4.1` and Chart.js `4.4.7`).
+- `style.css` — Responsive layout (laptop and phone), accessible focus outlines, card styling, and loading/error/empty-state banners.
 - `data.js` — Fetches `data/superstore.csv`, handles UTF-8 / Windows-1252 encoding, validates required headers, and normalizes rows.
 - `kpi.js` — Pure calculation functions for filtering rows, computing KPIs, and aggregating chart data (no DOM code).
-- `charts.js` — Creates and updates the three Chart.js charts (Monthly Revenue, Top 10 Products, Revenue by Region).
-- `app.js` — Connects the dropdown filters to `data.js`, `kpi.js`, and `charts.js`, and handles errors and empty states.
+- `charts.js` — Creates and updates the three Chart.js charts (Monthly Revenue with readable month labels, Top 10 Products sorted highest to lowest with shortened axis labels and full-name tooltips, and Revenue by Region sorted highest to lowest).
+- `app.js` — Connects the filters and Reset button to `data.js`, `kpi.js`, and `charts.js`, and manages loading, error, and empty states without leaving stale charts.
 - `README.md` — Setup, run instructions, and file overview.
