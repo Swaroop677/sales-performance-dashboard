@@ -3,6 +3,7 @@ const CSV_PATH = "data/superstore.csv";
 const REQUIRED_COLUMNS = [
   "Order Date",
   "Region",
+  "Category",
   "Product Name",
   "Sales",
   "Profit"
@@ -160,6 +161,7 @@ async function loadSalesData() {
       year: dateInfo.year,
       monthKey: dateInfo.monthKey,
       region: String(row["Region"] || "Unknown").trim(),
+      category: String(row["Category"] || "Unknown").trim(),
       productName: String(row["Product Name"] || "Unknown").trim(),
       sales: parseNumber(row["Sales"]),
       profit: parseNumber(row["Profit"])

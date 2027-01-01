@@ -2,9 +2,12 @@
   --bg-color: #f4f6f8;
   --card-bg: #ffffff;
   --text-main: #1f2933;
-  --text-muted: #52606d;
-  --border-color: #d9e2ec;
-  --accent-color: #2563eb;
+  --text-muted: #4b5563;
+  --border-color: #cbd5e1;
+  --accent-color: #1d4ed8;
+  --loading-bg: #eff6ff;
+  --loading-border: #bfdbfe;
+  --loading-text: #1e40af;
   --error-bg: #fef2f2;
   --error-border: #fecaca;
   --error-text: #991b1b;
@@ -61,6 +64,12 @@ body {
   font-size: 0.95rem;
 }
 
+.status-banner.loading {
+  background-color: var(--loading-bg);
+  border: 1px solid var(--loading-border);
+  color: var(--loading-text);
+}
+
 .status-banner.error {
   background-color: var(--error-bg);
   border: 1px solid var(--error-border);
@@ -77,11 +86,15 @@ body {
   font-size: 0.95rem;
 }
 
+.filters-section {
+  margin-bottom: 24px;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: 16px;
-  margin-bottom: 24px;
 }
 
 .filter-group {
@@ -89,6 +102,7 @@ body {
   flex-direction: column;
   gap: 6px;
   min-width: 180px;
+  flex: 1 1 180px;
 }
 
 .filter-group label {
@@ -98,12 +112,50 @@ body {
 }
 
 .filter-group select {
-  padding: 8px 12px;
+  padding: 9px 12px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
   background-color: var(--card-bg);
   font-size: 0.95rem;
   color: var(--text-main);
+}
+
+.filter-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.reset-btn {
+  padding: 9px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-btn:hover:not(:disabled) {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.reset-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.filter-group select:focus-visible,
+.reset-btn:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.active-filters {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
 .card {
@@ -167,5 +219,11 @@ body {
 
   .chart-card-wide {
     grid-column: auto;
+  }
+
+  .filter-group,
+  .filter-actions,
+  .reset-btn {
+    width: 100%;
   }
 }

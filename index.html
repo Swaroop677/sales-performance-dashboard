@@ -15,33 +15,54 @@
   </header>
 
   <main class="container">
-    <!-- Error / loading banner -->
-    <div id="status-banner" class="status-banner hidden" role="alert"></div>
+    <!-- Loading / error banner -->
+    <div id="status-banner" class="status-banner loading" role="status" aria-live="polite">
+      Loading sales data...
+    </div>
 
     <!-- Filters -->
-    <section class="filters" aria-label="Dashboard filters">
-      <div class="filter-group">
-        <label for="region-filter">Region</label>
-        <select id="region-filter">
-          <option value="all">All Regions</option>
-        </select>
+    <section id="filters-section" class="filters-section" aria-label="Dashboard filters">
+      <div class="filters">
+        <div class="filter-group">
+          <label for="region-filter">Region</label>
+          <select id="region-filter">
+            <option value="all">All Regions</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="year-filter">Year</label>
+          <select id="year-filter">
+            <option value="all">All Years</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="reset-filters-btn" class="reset-btn" disabled>
+            Reset filters
+          </button>
+        </div>
       </div>
 
-      <div class="filter-group">
-        <label for="year-filter">Year</label>
-        <select id="year-filter">
-          <option value="all">All Years</option>
-        </select>
-      </div>
+      <p id="active-filters" class="active-filters" aria-live="polite">
+        Active filters: None (showing all data)
+      </p>
     </section>
 
     <!-- Empty state when filters match zero rows -->
-    <div id="empty-state" class="empty-state hidden">
-      No sales records match the selected filters. Try choosing a different region or year.
+    <div id="empty-state" class="empty-state hidden" role="status" aria-live="polite">
+      No sales records match the selected filters. Try choosing a different region, category, or year.
     </div>
 
     <!-- 3 KPI cards -->
-    <section id="kpi-section" class="kpi-grid" aria-label="Key performance indicators">
+    <section id="kpi-section" class="kpi-grid hidden" aria-label="Key performance indicators">
       <article class="card kpi-card">
         <h2>Total Revenue</h2>
         <p id="kpi-revenue" class="kpi-value">$0.00</p>
@@ -59,7 +80,7 @@
     </section>
 
     <!-- 3 Charts -->
-    <section id="charts-section" class="charts-grid" aria-label="Sales charts">
+    <section id="charts-section" class="charts-grid hidden" aria-label="Sales charts">
       <article class="card chart-card chart-card-wide">
         <h2>Monthly Revenue</h2>
         <div class="chart-wrapper">

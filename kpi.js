@@ -1,15 +1,19 @@
 // Pure calculation functions for KPIs and chart datasets (no DOM code).
 
 /**
- * Extracts sorted unique regions and years from the dataset for filter dropdowns.
+ * Extracts sorted unique regions, categories, and years for filter dropdowns.
  */
 function getFilterOptions(rows) {
   const regionSet = new Set();
+  const categorySet = new Set();
   const yearSet = new Set();
 
   for (const row of rows) {
     if (row.region) {
       regionSet.add(row.region);
+    }
+    if (row.category) {
+      categorySet.add(row.category);
     }
     if (row.year) {
       yearSet.add(row.year);
@@ -17,24 +21,27 @@ function getFilterOptions(rows) {
   }
 
   const regions = Array.from(regionSet).sort();
+  const categories = Array.from(categorySet).sort();
   const years = Array.from(yearSet).sort(function (a, b) {
     return b - a;
   });
 
-  return { regions: regions, years: years };
+  return { regions: regions, categories: categories, years: years };
 }
 
 /**
- * Returns rows matching the selected region and year.
+ * Returns rows matching the selected region, category, and year.
  */
-function filterRows(rows, selectedRegion, selectedYear) {
+function filterRows(rows, selectedRegion, selectedCategory, selectedYear) {
   return rows.filter(function (row) {
     const matchesRegion =
       selectedRegion === "all" || row.region === selectedRegion;
+    const matchesCategory =
+      selectedCategory === "all" || row.category === selectedCategory;
     const matchesYear =
       selectedYear === "all" || row.year === Number(selectedYear);
 
-    return matchesRegion && matchesYear;
+    return matchesRegion && matchesCategory && matchesYear;
   });
 }
 
