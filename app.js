@@ -148,6 +148,7 @@ async function initDashboard() {
       .addEventListener("click", resetFilters);
 
     updateDashboard();
+    enableDemoTour();
   } catch (error) {
     showError(error.message);
   }

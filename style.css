@@ -158,9 +158,34 @@ body {
 }
 
 .filter-group select:focus-visible,
-.reset-btn:focus-visible {
+.reset-btn:focus-visible,
+.tour-btn:focus-visible,
+.tour-nav-btn:focus-visible,
+.tour-exit-btn:focus-visible {
   outline: 3px solid var(--accent-color);
   outline-offset: 2px;
+}
+
+.tour-btn {
+  padding: 9px 16px;
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tour-btn:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.tour-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .active-filters {
@@ -236,9 +261,129 @@ body {
 
   .filter-group,
   .filter-actions,
-  .reset-btn {
+  .reset-btn,
+  .tour-btn {
     width: 100%;
   }
+
+  .tour-popup {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Demo mode backdrop, highlight, and popup */
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.35);
+  z-index: 20;
+}
+
+.tour-highlight {
+  position: relative;
+  z-index: 30;
+  outline: 3px solid var(--accent-color);
+  outline-offset: 4px;
+  border-radius: 12px;
+  background-color: var(--card-bg);
+  box-shadow: 0 12px 28px rgba(29, 78, 216, 0.18);
+}
+
+.tour-popup {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2);
+  z-index: 40;
+}
+
+.tour-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.tour-step-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-color);
+}
+
+.tour-exit-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--card-bg);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tour-exit-btn:hover {
+  color: var(--text-main);
+  border-color: #94a3b8;
+}
+
+.tour-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.tour-body {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.tour-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.tour-nav-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tour-nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tour-nav-primary {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.tour-nav-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

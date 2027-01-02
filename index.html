@@ -7,10 +7,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="page-header">
-    <div class="container">
-      <h1>Sales Performance Dashboard</h1>
-      <p class="subtitle">Superstore revenue and profit overview</p>
+  <header id="page-header" class="page-header">
+    <div class="container header-row">
+      <div>
+        <h1>Sales Performance Dashboard</h1>
+        <p class="subtitle">Superstore revenue and profit overview</p>
+      </div>
+      <button type="button" id="take-tour-btn" class="tour-btn" disabled>
+        Take a tour
+      </button>
     </div>
   </header>
 
@@ -63,17 +68,17 @@
 
     <!-- 3 KPI cards -->
     <section id="kpi-section" class="kpi-grid hidden" aria-label="Key performance indicators">
-      <article class="card kpi-card">
+      <article id="kpi-revenue-card" class="card kpi-card">
         <h2>Total Revenue</h2>
         <p id="kpi-revenue" class="kpi-value">$0.00</p>
       </article>
 
-      <article class="card kpi-card">
+      <article id="kpi-profit-card" class="card kpi-card">
         <h2>Total Profit</h2>
         <p id="kpi-profit" class="kpi-value">$0.00</p>
       </article>
 
-      <article class="card kpi-card">
+      <article id="kpi-margin-card" class="card kpi-card">
         <h2>Profit Margin</h2>
         <p id="kpi-margin" class="kpi-value">0.0%</p>
       </article>
@@ -81,21 +86,21 @@
 
     <!-- 3 Charts -->
     <section id="charts-section" class="charts-grid hidden" aria-label="Sales charts">
-      <article class="card chart-card chart-card-wide">
+      <article id="chart-monthly-card" class="card chart-card chart-card-wide">
         <h2>Monthly Revenue</h2>
         <div class="chart-wrapper">
           <canvas id="monthly-revenue-chart"></canvas>
         </div>
       </article>
 
-      <article class="card chart-card">
+      <article id="chart-products-card" class="card chart-card">
         <h2>Top 10 Products by Revenue</h2>
         <div class="chart-wrapper">
           <canvas id="top-products-chart"></canvas>
         </div>
       </article>
 
-      <article class="card chart-card">
+      <article id="chart-region-card" class="card chart-card">
         <h2>Revenue by Region</h2>
         <div class="chart-wrapper">
           <canvas id="region-revenue-chart"></canvas>
@@ -103,6 +108,21 @@
       </article>
     </section>
   </main>
+
+  <!-- Demo mode tour popup -->
+  <div id="tour-backdrop" class="tour-backdrop hidden" aria-hidden="true"></div>
+  <aside id="tour-popup" class="tour-popup hidden" role="dialog" aria-modal="false" aria-labelledby="tour-title">
+    <div class="tour-header">
+      <span id="tour-step-count" class="tour-step-count"></span>
+      <button type="button" id="tour-exit-btn" class="tour-exit-btn">Exit</button>
+    </div>
+    <h2 id="tour-title" class="tour-title"></h2>
+    <p id="tour-body" class="tour-body"></p>
+    <div class="tour-footer">
+      <button type="button" id="tour-back-btn" class="tour-nav-btn">Back</button>
+      <button type="button" id="tour-next-btn" class="tour-nav-btn tour-nav-primary">Next</button>
+    </div>
+  </aside>
 
   <!-- Pinned CDN dependencies -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -112,6 +132,7 @@
   <script src="data.js"></script>
   <script src="kpi.js"></script>
   <script src="charts.js"></script>
+  <script src="demo.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
