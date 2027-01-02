@@ -63,6 +63,14 @@ function truncateLabel(text, maxLength) {
 /**
  * Draws or replaces the Monthly Revenue line chart.
  */
+const CHART_COLORS = {
+  primary: "#1d4ed8",
+  primaryHover: "#1e40af",
+  primaryFill: "rgba(29, 78, 216, 0.12)",
+  grid: "#e2e8f0",
+  tickText: "#475569"
+};
+
 function renderMonthlyChart(monthlyData) {
   const canvas = document.getElementById("monthly-revenue-chart");
 
@@ -80,8 +88,11 @@ function renderMonthlyChart(monthlyData) {
       datasets: [{
         label: "Revenue",
         data: monthlyData.values,
-        borderColor: "#2563eb",
-        backgroundColor: "rgba(37, 99, 235, 0.1)",
+        borderColor: CHART_COLORS.primary,
+        backgroundColor: CHART_COLORS.primaryFill,
+        pointBackgroundColor: CHART_COLORS.primary,
+        pointRadius: 3,
+        pointHoverRadius: 5,
         fill: true,
         tension: 0.25
       }]
@@ -100,9 +111,15 @@ function renderMonthlyChart(monthlyData) {
         }
       },
       scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: CHART_COLORS.tickText }
+        },
         y: {
           beginAtZero: true,
+          grid: { color: CHART_COLORS.grid },
           ticks: {
+            color: CHART_COLORS.tickText,
             callback: function (value) {
               return formatCurrencyShort(value);
             }
@@ -135,7 +152,9 @@ function renderTopProductsChart(topProductsData) {
       datasets: [{
         label: "Revenue",
         data: topProductsData.values,
-        backgroundColor: "#0ea5e9"
+        backgroundColor: CHART_COLORS.primary,
+        hoverBackgroundColor: CHART_COLORS.primaryHover,
+        borderRadius: 4
       }]
     },
     options: {
@@ -159,11 +178,17 @@ function renderTopProductsChart(topProductsData) {
       scales: {
         x: {
           beginAtZero: true,
+          grid: { color: CHART_COLORS.grid },
           ticks: {
+            color: CHART_COLORS.tickText,
             callback: function (value) {
               return formatCurrencyShort(value);
             }
           }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { color: CHART_COLORS.tickText }
         }
       }
     }
@@ -187,7 +212,9 @@ function renderRegionChart(regionData) {
       datasets: [{
         label: "Revenue",
         data: regionData.values,
-        backgroundColor: "#10b981"
+        backgroundColor: CHART_COLORS.primary,
+        hoverBackgroundColor: CHART_COLORS.primaryHover,
+        borderRadius: 4
       }]
     },
     options: {
@@ -204,9 +231,15 @@ function renderRegionChart(regionData) {
         }
       },
       scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: CHART_COLORS.tickText }
+        },
         y: {
           beginAtZero: true,
+          grid: { color: CHART_COLORS.grid },
           ticks: {
+            color: CHART_COLORS.tickText,
             callback: function (value) {
               return formatCurrencyShort(value);
             }
